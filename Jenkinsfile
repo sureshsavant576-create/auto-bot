@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -8,6 +9,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PYTHON = "C:\\Users\\sures\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
     }
 
     stages {
@@ -20,7 +22,7 @@ pipeline {
 
         stage('2. Application Build and Test') {
             steps {
-                bat 'python test.py'
+                bat '"%PYTHON%" test.py'
             }
         }
 
@@ -41,5 +43,10 @@ pipeline {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
         }
+
+        failure {
+            echo "Pipeline failed. Check Console Output."
+        }
     }
 }
+```
