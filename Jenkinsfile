@@ -1,4 +1,4 @@
-```groovy
+
 pipeline {
     agent any
 
@@ -9,7 +9,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\sures\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" # py -0p
+        PYTHON = "C:\\Users\\sures\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
     }
 
     stages {
@@ -49,4 +49,3 @@ pipeline {
         }
     }
 }
-```
