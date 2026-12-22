@@ -1,0 +1,101 @@
+ 
+
+To check paths on this PC, run in CMD:
+
+    where python
+    py -0p
+    where docker
+put \\
+
+
+SECTION 3 - TEST THE PYTHON APP LOCALLY
+---------------------------------------
+From the project folder, run:
+
+    python test.py
+
+Expected output:
+
+    suresh
+    Test passed
+
+
+SECTION 5 - START DOCKER DESKTOP AND LOCAL REGISTRY
+--------------------------------------------------
+1. Open Docker Desktop.
+2. Wait until Docker Engine is running.
+3. Open CMD and check:
+
+    docker --version
+    docker ps
+
+Create the registry container only the first time:
+
+    docker run -d -p 127.0.0.1:5000:5000 --restart=always --name local-registry registry:2
+
+If CMD says the name local-registry already exists, do not create another
+container. Start the existing one if it is stopped:
+
+    docker start local-registry
+
+If it is already running, no action is needed.
+
+Verify that it is running:
+
+    docker ps
+
+The output should include a container named local-registry.
+
+Open this address in a browser:
+
+    http://localhost:5000/v2/_catalog
+
+Before the first image is pushed, expected response:
+
+    {"repositories":[]}
+
+
+SECTION 6 - CONFIGURE JENKINS 
+-----------------------------------------------
+ 
+
+SECTION 7 - RUN THE JENKINS PIPELINE
+ now, 
+
+Open this URL in Chrome (example for build 6):
+
+    http://localhost:5000/v2/abh-app/tags/list
+
+Expected response for build 6:
+
+    {"name":"abh-app","tags":["6"]}
+ 
+
+
+SECTION 9 - PULL AND RUN THE IMAGE
+----------------------------------
+Open CMD. Replace 6 with the actual successful Jenkins build number.
+
+Pull the image:
+
+    docker pull localhost:5000/abh-app:6
+
+Run the image:
+
+    docker run --rm localhost:5000/abh-app:6
+
+Expected application output:
+
+    suresh
+
+Check local Docker images:
+
+    docker images
+
+You should see localhost:5000/abh-app with the matching build-number tag.
+
+
+ 
+    
+
+ 
