@@ -9,7 +9,10 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+
         PYTHON = "C:\\Users\\sures\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe"
+
+        DOCKER = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
 
     stages {
@@ -28,13 +31,14 @@ pipeline {
 
         stage('3. Build and Tag Docker Image') {
             steps {
-                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+                bat '"%DOCKER%" version'
+                bat '"%DOCKER%" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+                bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
