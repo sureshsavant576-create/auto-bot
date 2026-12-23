@@ -29,6 +29,18 @@ SECTION 5 - START DOCKER DESKTOP AND LOCAL REGISTRY
     docker --version
     docker ps
 
+docker --version
+docker ps
+
+REM Remove previous registry container if it exists
+docker rm -f local-registry 2>nul
+
+REM Create a fresh registry container
+docker run -d -p 127.0.0.1:5000:5000 --restart=always --name local-registry registry:2
+
+REM Verify
+docker ps
+
 Create the registry container only the first time:
 
     docker run -d -p 127.0.0.1:5000:5000 --restart=always --name local-registry registry:2
